@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow Pro</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#141e30,#243b55);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+width:900px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+color:white;
+}
+
+h1{
+text-align:center;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+margin-bottom:25px;
+color:#ddd;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-bottom:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:15px;
+text-align:center;
+}
+
+.card h2{
+font-size:32px;
+}
+
+.input-box{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+input{
+flex:1;
+padding:15px;
+border:none;
+border-radius:12px;
+font-size:16px;
+}
+
+button{
+padding:15px 25px;
+border:none;
+border-radius:12px;
+background:#00c896;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#00a97f;
+}
+
+.task{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(255,255,255,0.08);
+padding:15px;
+border-radius:12px;
+margin-top:10px;
+}
+
+.completed{
+text-decoration:line-through;
+opacity:0.6;
+}
+
+.actions button{
+padding:8px 12px;
+margin-left:5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 TaskFlow Pro</h1>
+<p class="subtitle">Organize your day like a pro</p>
+
+<div class="stats">
+<div class="card">
+<h2 id="total">0</h2>
+<p>Total</p>
+</div>
+
+<div class="card">
+<h2 id="completed">0</h2>
+<p>Completed</p>
+</div>
+
+<div class="card">
+<h2 id="pending">0</h2>
+<p>Pending</p>
+</div>
+</div>
+
+<div class="input-box">
+<input type="text" id="taskInput" placeholder="Enter a task">
+<button onclick="addTask()">Add Task</button>
+</div>
+
+<div id="taskList"></div>
+
+</div>
+
+<script>
+
+function updateStats(){
+let tasks=document.querySelectorAll('.task');
+let completed=document.querySelectorAll('.completed');
+
+document.getElementById('total').innerText=tasks.length;
+document.getElementById('completed').innerText=completed.length;
+document.getElementById('pending').innerText=tasks.length-completed.length;
+}
+
+function addTask(){
+
+let input=document.getElementById('taskInput');
+
+if(input.value.trim()===''){
+return;
+}
+
+let task=document.createElement('div');
+task.className='task';
+
+task.innerHTML=`
+<span>${input.value}</span>
+
+<div class="actions">
+<button onclick="toggleTask(this)">✓</button>
+<button onclick="deleteTask(this)">🗑</button>
+</div>
+`;
+
+document.getElementById('taskList').appendChild(task);
+
+input.value='';
+
+updateStats();
+}
+
+function toggleTask(btn){
+
+let text=btn.parentElement.parentElement.querySelector('span');
+
+text.classList.toggle('completed');
+
+updateStats();
+}
+
+function deleteTask(btn){
+
+btn.parentElement.parentElement.remove();
+
+updateStats();
+}
+
+</script>
+
+</body>
+</html>
+
